@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Valoraciones</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .star {
+      font-size: 2rem;
+      cursor: pointer;
+      color: #ccc;
+      transition: color 0.3s;
+    }
+    .star.selected,
+    .star:hover,
+    .star:hover ~ .star {
+      color: gold;
+    }
+    .valoracion-mensaje {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-top: 15px;
+    }
+    /* Mantener diseño actual, solo inputs visibles arriba o abajo */
+    #nombre, #correo {
+      display: block;
+      margin: 10px auto;
+      padding: 5px;
+      font-size: 1rem;
+    }
+    #enviarValoracion {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Moda D M</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#">Explorar ▼</a>
+          <ul class="submenu">
+            <li><a href="estadisticas.html">📊 Estadísticas</a></li>
+            <li><a href="valoraciones.html">⭐ Valoraciones</a></li>
+            <li><a href="encuestas.html">📋 Encuestas</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="videos.html">🎥 Videos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <section class="intro">
+    <h2>⭐ Deja tu valoración</h2>
+    <p>Tu opinión nos ayuda a mejorar nuestros productos y servicios.</p>
+
+    <!-- Inputs para capturar quién valora -->
+    <input type="text" id="nombre" placeholder="Tu nombre" required>
+    <input type="email" id="correo" placeholder="Tu correo" required>
+
+    <!-- Estrellas -->
+    <div class="stars" id="stars">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+
+    <!-- Botón enviar -->
+    <button id="enviarValoracion">Enviar valoración</button>
+
+    <!-- Mensaje -->
+    <div class="valoracion-mensaje" id="mensaje"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Moda D M - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const stars = document.querySelectorAll('.star');
+    const mensaje = document.getElementById('mensaje');
+    let valorSeleccionado = 0;
+
+    // Selección de estrellas
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        valorSeleccionado = star.getAttribute('data-value');
+        stars.forEach(s => s.classList.remove('selected'));
+        for (let i = 0; i < valorSeleccionado; i++) {
+          stars[i].classList.add('selected');
+        }
+        mensaje.textContent = `Has valorado con ${valorSeleccionado} estrella${valorSeleccionado > 1 ? 's' : ''}. ¡Gracias por tu opinión!`;
+      });
+    });
+
+    // Enviar valoración a WhatsApp
+    document.getElementById('enviarValoracion').addEventListener('click', () => {
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+
+      if (!nombre || !correo || valorSeleccionado === 0) {
+        mensaje.textContent = "Por favor completa tu nombre, correo y valoración.";
+        return;
+      }
+
+      // Tu número de WhatsApp (reemplaza con tu número real, formato internacional sin espacios)
+      const miNumero = "50499600549"; // ejemplo: 59161234567
+      const texto = `Nueva valoración de tu página:\nNombre: ${nombre}\nCorreo: ${correo}\nValoración: ${valorSeleccionado} estrella(s)`;
+      const url = `https://wa.me/${miNumero}?text=${encodeURIComponent(texto)}`;
+
+      // Abrir WhatsApp en una nueva pestaña
+      window.open(url, "_blank");
+
+      mensaje.textContent = "¡Gracias! Tu valoración se ha enviado a WhatsApp.";
+
+      // Limpiar formulario
+      document.getElementById('nombre').value = '';
+      document.getElementById('correo').value = '';
+      stars.forEach(s => s.classList.remove('selected'));
+      valorSeleccionado = 0;
+    });
+  </script>
+</body>
+</html>

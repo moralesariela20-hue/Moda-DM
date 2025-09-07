@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tienda - Carrito de Compras</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#f4f4f4; }
+    h2,h3 { color:#333; }
+    .productos { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+      gap: 20px; 
+    }
+    .producto { 
+      border:1px solid #ccc; 
+      border-radius:8px; 
+      padding:10px; 
+      background:white; 
+      text-align:center; 
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+    .producto img { width:100%; height:200px; object-fit:cover; border-radius:6px; }
+    .btn { background:#333; color:#fff; border:none; padding:8px 12px; cursor:pointer; margin-top:8px; border-radius:4px; }
+    .btn:hover { background:#555; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center; align-items: center;
+    }
+    .modal-contenido {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+    input { width:90%; padding:8px; margin:6px 0; }
+  </style>
+</head>
+<body>
+
+  <h2>🛍️ Nuestra Tienda</h2>
+
+  <!-- Productos con muchas imágenes -->
+  <div class="productos">
+    <div class="producto"><img src="https://image.made-in-china.com/202f0j00DOmicCeFilgA/Summer-Blouses-Womens-Casual-Solid-Chiffon-Shirt-Blusa-Feminina-Half-Sleeve-Korean-Loose-Women-Blouse-Top.webp" alt=""><h3>Camisa</h3><p>$20</p><button class="btn" onclick="agregarCarrito('Camisa',20)">Agregar</button></div>
+    <div class="producto"><img src="https://m.media-amazon.com/images/I/71tP2iBLWKL.jpg" alt=""><h3>Pantalón</h3><p>$35</p><button class="btn" onclick="agregarCarrito('Pantalón',35)">Agregar</button></div>
+    <div class="producto"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5gYN7bYdjXBxcKNTNw8Abf5kVX5E7zWnr0A&s" alt=""><h3>Zapatos</h3><p>$50</p><button class="btn" onclick="agregarCarrito('Zapatos',50)">Agregar</button></div>
+    <div class="producto"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeBbqXE8Mo_CCsmwuViz93_eY2sZEeukEjJQ&s" alt=""><h3>Bolso</h3><p>$25</p><button class="btn" onclick="agregarCarrito('Bolso',25)">Agregar</button></div>
+
+    <div class="producto"><img src="https://bluxus.com/wp-content/uploads/2023/10/Sofisticado-y-Elegante-Reloj-Dorado-Pequeno-Mujer-Curren-9087.webp" alt=""><h3>Reloj</h3><p>$60</p><button class="btn" onclick="agregarCarrito('Reloj',60)">Agregar</button></div>
+    <div class="producto"><img src="https://neweracap.pe/213764-home_default/Gorra-9Forty-Los-Angeles-Dodgers-Metallic-Logo-Violet.jpg" alt=""><h3>Gorra</h3><p>$15</p><button class="btn" onclick="agregarCarrito('Gorra',15)">Agregar</button></div>
+    <div class="producto"><img src="https://images2.ray-ban.com//cdn-record-files-pi/a01d8003-ea6f-4304-8f00-ae750170c14e/6a967a9a-f44d-40ba-a9cc-ae75017d4e1d/0RB0707S__901_48__P21__shad__qt.png?impolicy=RB_Product_clone&width=700&bgc=%23f2f2f2" alt=""><h3>Lentes</h3><p>$18</p><button class="btn" onclick="agregarCarrito('Lentes',18)">Agregar</button></div>
+    <div class="producto"><img src="https://www.ressalta.ec/templates/yootheme/cache/47/chaqueta-dama-c-1-47dc85b5.jpeg" alt=""><h3>Chaqueta</h3><p>$40</p><button class="btn" onclick="agregarCarrito('Chaqueta',40)">Agregar</button></div>
+
+    <div class="producto"><img src="https://m.media-amazon.com/images/I/51Rpvs0velL.jpg" alt=""><h3>Vestido</h3><p>$30</p><button class="btn" onclick="agregarCarrito('Vestido',30)">Agregar</button></div>
+    <div class="producto"><img src="https://img.ltwebstatic.com/images3_pi/2024/04/29/7d/171439243302c7ddccf879bfc9d1de002730548fad_thumbnail_336x.jpg" alt=""><h3>Sandalias</h3><p>$22</p><button class="btn" onclick="agregarCarrito('Sandalias',22)">Agregar</button></div>
+    <div class="producto"><img src="https://m.media-amazon.com/images/I/71GihSQ-eJL.jpg" alt=""><h3>Bufanda</h3><p>$12</p><button class="btn" onclick="agregarCarrito('Bufanda',12)">Agregar</button></div>
+    <div class="producto"><img src="https://m.media-amazon.com/images/I/71VqPu1XPXL._UF894,1000_QL80_.jpg" alt=""><h3>Anillo</h3><p>$45</p><button class="btn" onclick="agregarCarrito('Anillo',45)">Agregar</button></div>
+
+    <div class="producto"><img src="https://cdn-media.glamira.com/media/product/newgeneration/view/1/sku/fionnuala-3.5crt-m/diamond/diamond-Brillant_AAA/alloycolour/yellow.jpg" alt=""><h3>Pulsera</h3><p>$20</p><button class="btn" onclick="agregarCarrito('Pulsera',20)">Agregar</button></div>
+    <div class="producto"><img src="https://oromonaco.com/cdn/shop/files/CPL-N.png?v=1743276118" alt=""><h3>Collar</h3><p>$28</p><button class="btn" onclick="agregarCarrito('Collar',28)">Agregar</button></div>
+    <div class="producto"><img src="https://m.media-amazon.com/images/I/71wCxlhW5oL._UF1000,1000_QL80_.jpg" alt=""><h3>Deademas</h3><p>$150</p><button class="btn" onclick="agregarCarrito('Tablet',150)">Agregar</button></div>
+    <div class="producto"><img src="https://image.made-in-china.com/318f0j00iQEfgjPKVlqY/DZDIhM07dO7vqdFgrXk-341211742930-mp4-264-hd-taobao-mp4.webp" alt=""><h3>pinzas</h3><p>$250</p><button class="btn" onclick="agregarCarrito('Smartphone',250)">Agregar</button></div>
+
+    <div class="producto"><img src="https://i.pinimg.com/originals/3b/12/3d/3b123dba4eb1449063c5e22e4adc1317.jpg" alt=""><h3>Conjuntos</h3><p>$35</p><button class="btn" onclick="agregarCarrito('Auriculares',35)">Agregar</button></div>
+    <div class="producto"><img src="https://media.revistaad.es/photos/65d37b584f93ed2ca78e20cf/master/w_2560%2Cc_limit/stanley-5.jpg" alt=""><h3>Termos</h3><p>$45</p><button class="btn" onclick="agregarCarrito('Teclado',45)">Agregar</button></div>
+    <div class="producto"><img src="https://www.valentino-beauty.es/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-valentino-emea-west-ng-Library/default/dw210a27b0/vlt_dmi_multi_24_Fragrance_Mix_Clp_Banner_2000%20x%20700%20-%20perfumes_center.jpg?sw=430&sh=280&sm=cut&q=70" alt=""><h3>Perfumes</h3><p>$20</p><button class="btn" onclick="agregarCarrito('Mouse',20)">Agregar</button></div>
+    <div class="producto"><img src="https://www.sportline.com.hn/media/catalog/product/u/n/un0025-001_frontf1-001.jpeg?optimize=medium&bg-color=255,255,255&fit=bounds&height=&width=&canvas=:" alt=""><h3>Medias</h3><p>$600</p><button class="btn" onclick="agregarCarrito('Laptop',600)">Agregar</button></div>
+
+    <div class="producto"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLlBjMxFlvb_ANwCUOglTsORYYJi1gkNDccw&s" alt=""><h3>Crema Corporal</h3><p>$400</p><button class="btn" onclick="agregarCarrito('Televisor',400)">Agregar</button></div>
+    <div class="producto"><img src="https://navissi.com/cdn/shop/products/short-tipo-sastre-arena-902302_grande.jpg?v=1752187062" alt=""><h3>Shorts</h3><p>$320</p><button class="btn" onclick="agregarCarrito('Cámara',320)">Agregar</button></div>
+    <div class="producto"><img src="https://m.media-amazon.com/images/I/612XFHrcywL._UY1000_.jpg" alt=""><h3>Abrigos</h3><p>$100</p><button class="btn" onclick="agregarCarrito('Microondas',100)">Agregar</button></div>
+    <div class="producto"><img src="https://resources.claroshop.com/medios-plazavip/fotos/productos_sears1/original/4372242.jpg" alt=""><h3>Sacos</h3><p>$700</p><button class="btn" onclick="agregarCarrito('Refrigerador',700)">Agregar</button></div>
+
+   
+  <!-- Lista carrito -->
+  <h3>🛒 Mi Carrito</h3>
+  <ul id="carrito-lista"></ul>
+  <p>Total: $<span id="carrito-total">0</span></p>
+  <button class="btn" onclick="abrirFormulario()">Finalizar compra</button>
+
+  <!-- Modal formulario -->
+  <div class="modal" id="modalFormulario">
+    <div class="modal-contenido">
+      <h3>Datos de Envío</h3>
+      <input type="text" id="nombre" placeholder="Nombre completo">
+      <input type="text" id="direccion" placeholder="Dirección">
+      <input type="text" id="cuenta" placeholder="Número de cuenta">
+      <button class="btn" onclick="mostrarResumen()">Pagar</button>
+    </div>
+  </div>
+
+  <!-- Modal resumen -->
+  <div class="modal" id="modalResumen">
+    <div class="modal-contenido">
+      <h3>Resumen</h3>
+      <ul id="resumen-lista"></ul>
+      <p>Total: $<span id="resumen-total">0</span></p>
+      <button class="btn" onclick="mostrarGracias()">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- Modal gracias -->
+  <div class="modal" id="modalGracias">
+    <div class="modal-contenido">
+      <h3>✅ ¡Gracias por su compra!</h3>
+      <p>Su pedido será procesado pronto.</p>
+      <button class="btn" onclick="cerrarTodo()">Cerrar</button>
+    </div>
+  </div>
+
+<script>
+  let carrito = [];
+  let total = 0;
+
+  function agregarCarrito(prod, precio) {
+    carrito.push({prod, precio});
+    total += precio;
+    actualizarCarrito();
+  }
+
+  function actualizarCarrito() {
+    document.getElementById("carrito-lista").innerHTML = "";
+    carrito.forEach(p => {
+      let li = document.createElement("li");
+      li.textContent = `${p.prod} - $${p.precio}`;
+      document.getElementById("carrito-lista").appendChild(li);
+    });
+    document.getElementById("carrito-total").textContent = total;
+  }
+
+  function abrirFormulario() {
+    if (carrito.length === 0) {
+      alert("Tu carrito está vacío");
+      return;
+    }
+    document.getElementById("modalFormulario").style.display = "flex";
+  }
+
+  function mostrarResumen() {
+    document.getElementById("modalFormulario").style.display = "none";
+    document.getElementById("modalResumen").style.display = "flex";
+
+    let resumen = document.getElementById("resumen-lista");
+    resumen.innerHTML = "";
+    carrito.forEach(p => {
+      let li = document.createElement("li");
+      li.textContent = `${p.prod} - $${p.precio}`;
+      resumen.appendChild(li);
+    });
+    document.getElementById("resumen-total").textContent = total;
+  }
+
+  function mostrarGracias() {
+    document.getElementById("modalResumen").style.display = "none";
+    document.getElementById("modalGracias").style.display = "flex";
+  }
+
+  function cerrarTodo() {
+    document.getElementById("modalGracias").style.display = "none";
+    carrito = [];
+    total = 0;
+    actualizarCarrito();
+  }
+</script>
+</body>
+</html>
+
+
+
+

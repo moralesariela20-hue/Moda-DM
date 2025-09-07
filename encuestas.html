@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Encuestas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    form {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+    form label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      background: #555;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #333;
+    }
+    .mensaje {
+      text-align: center;
+      font-size: 1.1rem;
+      color: green;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Moda D M</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#">Explorar ▼</a>
+          <ul class="submenu">
+            <li><a href="estadisticas.html">📊 Estadísticas</a></li>
+            <li><a href="valoraciones.html">⭐ Valoraciones</a></li>
+            <li><a href="encuestas.html">📋 Encuestas</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="videos.html">🎥 Videos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <section class="intro">
+    <h2>📋 Encuesta de Satisfacción</h2>
+    <p>Queremos conocer tu opinión para mejorar nuestra experiencia de compra.</p>
+
+    <form id="formEncuesta">
+      <label for="nombre">Tu Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="correo">Tu Correo:</label>
+      <input type="email" id="correo" name="correo" required>
+
+      <label for="satisfaccion">Nivel de satisfacción:</label>
+      <select id="satisfaccion" name="satisfaccion" required>
+        <option value="">Selecciona...</option>
+        <option value="Excelente">Excelente</option>
+        <option value="Bueno">Bueno</option>
+        <option value="Regular">Regular</option>
+        <option value="Malo">Malo</option>
+      </select>
+
+      <label>¿Recomendarías nuestra tienda?</label>
+      <input type="radio" name="recomendacion" value="Sí" required> Sí
+      <input type="radio" name="recomendacion" value="No"> No
+
+      <label for="comentarios">Comentarios:</label>
+      <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+
+      <button type="submit">Enviar Encuesta</button>
+    </form>
+
+    <div class="mensaje" id="mensaje"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Moda D M - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const form = document.getElementById("formEncuesta");
+    const mensaje = document.getElementById("mensaje");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value;
+      const correo = document.getElementById("correo").value;
+      const satisfaccion = document.getElementById("satisfaccion").value;
+      const recomendacion = document.querySelector('input[name="recomendacion"]:checked').value;
+      const comentarios = document.getElementById("comentarios").value;
+
+      // Número de WhatsApp (con código de país, ej. +504 para Honduras)
+      const numeroWhatsapp = "+50499600549"; 
+
+      // Crear el mensaje con formato
+      const texto = `Nueva encuesta recibida:%0A` +
+                    `Nombre: ${nombre}%0A` +
+                    `Correo: ${correo}%0A` +
+                    `Satisfacción: ${satisfaccion}%0A` +
+                    `Recomendación: ${recomendacion}%0A` +
+                    `Comentarios: ${comentarios}`;
+
+      // Abrir WhatsApp Web o App
+      window.open(`https://wa.me/${numeroWhatsapp}?text=${texto}`, "_blank");
+
+      mensaje.textContent = "✅ ¡Gracias por responder nuestra encuesta!";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

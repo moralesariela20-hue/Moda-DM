@@ -1,0 +1,1023 @@
+<!-- Mensaje de bienvenida -->
+<div id="bienvenida" style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.9);
+  padding: 20px 40px;
+  border-radius: 10px;
+  font-size: 2rem;
+  text-align: center;
+  z-index: 9999;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+">
+  ¡Bienvenido a Moda D M! 🌸
+</div>
+
+<style>
+  .flor {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flower_icon.svg/1024px-Flower_icon.svg.png');
+    background-size: cover;
+    top: -50px;
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  @keyframes caer {
+    0% { top: -50px; transform: rotate(0deg); opacity: 1; }
+    100% { top: 100vh; transform: rotate(360deg); opacity: 0; }
+  }
+</style>
+
+<script>
+  const tiempoAnimacion = 3000; // 3 segundos
+  const flores = [];
+
+  function crearFlor() {
+    const flor = document.createElement('div');
+    flor.classList.add('flor');
+    flor.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+    const size = 20 + Math.random() * 30;
+    flor.style.width = size + 'px';
+    flor.style.height = size + 'px';
+    flor.style.animation = `caer ${tiempoAnimacion/1000}s linear forwards`; // duración 3s
+    document.body.appendChild(flor);
+    flores.push(flor);
+  }
+
+  // Crear varias flores escalonadas
+  const numeroFlores = 30;
+  for(let i = 0; i < numeroFlores; i++){
+    setTimeout(crearFlor, i * 50); // Se crean rápido para durar solo 3s
+  }
+
+  // Quitar mensaje y flores después de 3 segundos
+  setTimeout(() => {
+    const msg = document.getElementById('bienvenida');
+    msg.style.transition = 'opacity 0.5s';
+    msg.style.opacity = 0;
+    setTimeout(() => msg.remove(), 500);
+
+    flores.forEach(f => f.remove());
+  }, tiempoAnimacion);
+</script>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moda D M — Buscador y Navegación</title>
+
+  <style>
+    /* =========================
+       Paleta neutra elegante
+       ========================= */
+   :root{
+  --bg: #f3e9dd;       /* fondo café-beige más visible */
+  --surface: #fff3e6;  /* secciones con un cafecito claro */
+  --text: #2e1f12;     /* café oscuro más marcado */
+  --muted: #6a4a32;    /* café medio para subtítulos */
+  --border: #e0c9aa;   /* borde beige-café */
+  --accent: #b97a57;   /* acento en café cálido */
+  --accent-2: #4a2e1c; /* botones en café oscuro */
+}
+
+
+
+
+    *{ box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; display: block; }
+    h1, h2, h3{ margin: 0 0 .4rem 0; line-height: 1.2; }
+
+    /* =========================
+       Barra de búsqueda fija
+       ========================= */
+    .search-bar{
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: .6rem;
+      display: flex; gap: .5rem; justify-content: center; align-items: center;
+      z-index: 1000;
+    }
+    .search-bar input{
+      width: min(720px, 90%);
+      padding: .7rem .9rem;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafafa;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-bar input:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.15);
+    }
+    .search-bar button{
+      padding: .7rem 1rem;
+      font-size: 16px;
+      background: var(--accent-2);
+      color: #fff;
+      border: 1px solid var(--accent-2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .search-bar button:hover{ opacity: .9; }
+
+    /* compensa el fixed */
+    .page{
+      margin-top: 70px;
+    }
+
+    /* =========================
+       Header y navegación
+       ========================= */
+    header.hero{
+      background: linear-gradient(180deg,#ffffff, #f2f2f2);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 16px;
+      text-align: center;
+    }
+    header.hero h1{ font-size: clamp(28px, 3vw, 40px); }
+    header.hero p{ color: var(--muted); margin-top: .3rem; }
+
+    /* Barra de navegación principal */
+    nav.main{
+      position: sticky; top: 70px; z-index: 900;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{
+      max-width: 1200px; margin: 0 auto; padding: .6rem 1rem;
+      display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; align-items: center;
+    }
+    .nav-link{
+      padding: .55rem .9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .nav-link:hover{ border-color: var(--border); background: #f7f7f7; }
+
+    /* Dropdown para páginas dependientes */
+    .dropdown{
+      position: relative;
+    }
+    .dropbtn{
+      padding: .55rem .9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dropbtn:hover{ background: #f2f2f2; }
+    .dropdown-menu{
+      position: absolute; top: calc(100% + 8px); left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.08);
+      min-width: 250px;
+      padding: .4rem;
+      display: none;
+    }
+    .dropdown-menu a{
+      display: block; padding: .6rem .8rem; border-radius: 8px;
+      color: var(--text);
+    }
+    .dropdown-menu a:hover{ background: #f7f7f7; }
+    .dropdown.open .dropdown-menu{ display: block; }
+
+    /* =========================
+       Bloques / Secciones
+       ========================= */
+    section{
+      padding: 40px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .section-alt{ background: #f9f9f9; }
+
+    .lead{ max-width: 900px; margin: 0 auto; color: var(--muted); }
+
+    /* Galería */
+    .galeria{
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+      margin-top: 18px;
+    }
+    .item{
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .item:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.06); }
+    .item img{ border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; }
+    .item p{ margin: 8px 4px 4px; font-weight: 600; color: var(--text); }
+
+    /* Botón volver arriba */
+    #btnVolverArriba{
+      position: fixed; bottom: 20px; right: 20px;
+      background: var(--accent-2);
+      color: #fff; padding: 10px 16px; border: none;
+      border-radius: 10px; font-size: 15px; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,.15);
+      display: none;
+    }
+    #btnVolverArriba:hover{ opacity: .95; }
+
+    /* Tabla */
+    table{
+      width: min(100%, 980px);
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+    thead{ background: #111; color:#fff; }
+    th, td{ padding: 16px; text-align: center; }
+    tbody tr:nth-child(even){ background: #fafafa; }
+
+    select{
+      padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+    }
+    select:focus{ border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(212,175,55,.15); }
+
+    /* Footer */
+    footer{
+      background: #111; color: #fff; text-align: center; padding: 22px;
+    }
+
+    /* Enlaces grandes */
+    #enlaces a{ font-size: 20px; text-decoration: underline; }
+
+    /* Chips arriba/abajo */
+    .volver-arriba, .ir-abajo{
+      display:inline-block; margin: 8px; padding: .45rem .9rem;
+      border:1px solid var(--border); border-radius:999px; background:#fff;
+      font-weight:600;
+    }
+    .volver-arriba:hover, .ir-abajo:hover{ background:#f7f7f7; }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE BÚSQUEDA -->
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Buscar en Google..." />
+    <button onclick="searchGoogle()">Buscar</button>
+  </div>
+
+  <div class="page">
+    <!-- ENCABEZADO -->
+    <header class="hero" id="top">
+      <h1>Moda D M</h1>
+      <p>Explora las últimas tendencias con estilo y conciencia</p>
+      <a href="#contacto" class="ir-abajo">⬇ Ir al final</a>
+    </header>
+
+
+
+    <!-- NAVEGACIÓN -->
+    <nav class="main" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <a class="nav-link" href="#tendencias">Tendencias</a>
+        <a class="nav-link" href="#sostenible">Moda Sostenible</a>
+        <a class="nav-link" href="#estilo">Estilo Personal</a>
+        <a class="nav-link" href="#street">Street Style</a>
+        <a class="nav-link" href="#diy">DIY</a>
+        <a class="nav-link" href="#lookbook">Lookbook</a>
+        <a class="nav-link" href="#videos">Videos</a>
+        <a class="nav-link" href="#pasarelas">Pasarelas</a>
+        <a class="nav-link" href="#enlaces">Enlaces</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+
+        <!-- MENÚ DESPLEGABLE NUEVO (páginas dependientes) -->
+        <div class="dropdown" id="dropdownPaginas">
+          <button class="dropbtn" type="button" aria-haspopup="true" aria-expanded="false">
+            Páginas ▾
+          </button>
+          <div class="dropdown-menu" role="menu" aria-label="Páginas dependientes">
+            <a href="carrito.html">🛒 Carrito de Compras</a>
+            <a href="estadisticas.html">📊 Estadísticas</a>
+            <a href="valoraciones.html">⭐ Valoraciones</a>
+            <a href="encuestas.html">📋 Encuestas</a>
+            <a href="galeria.html">🖼️ Galería de Imágenes</a>
+            <a href="videos.html">🎥 Galería de Videos</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- BLOQUE DE LOGO Y PRESENTACIÓN (conservado, colores neutros) -->
+    <section class="section-alt" style="text-align:center;">
+      <h2>Moda D M</h2>
+      <p class="lead">
+        En <strong>Moda D M</strong>, celebramos la creatividad, la elegancia y la identidad propia.
+        Fundada por la diseñadora <strong>Delsin Morales</strong>, nuestra tienda ofrece colecciones exclusivas,
+        inspiradas en las últimas tendencias y estilos que definen la moda contemporánea. Ya sea que busques
+        un look casual, glamuroso o atrevido, aquí encontrarás piezas únicas que resaltan tu esencia.
+      </p>
+
+      <!-- Logo conservado -->
+      <div style="margin:24px auto; max-width:420px;">
+        <img src="https://thumbs.dreamstime.com/b/logotipo-de-lujo-real-la-letra-del-dm-boutique-oro-127787694.jpg"
+             alt="Logotipo de Moda D M"
+             style="border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.15);" />
+        <p style="margin-top:10px; color:var(--muted); font-weight:600;">Diseñadora: Delsin Morales</p>
+      </div>
+    </section>
+
+    <!-- SECCIONES ORIGINALES (con colores neutros) -->
+    <section id="tendencias">
+      <h2>Tendencias de Moda</h2>
+      <p class="lead">Descubre lo que se está llevando esta temporada: colores, cortes y estilos desde las pasarelas hasta la calle.</p>
+      <div class="galeria">
+        <div class="item">
+          <img src="https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2024/10/03/desfile-de-balmain-ss25.jpeg" alt="Pasarela Primavera">
+          <p>Pasarela Primavera</p>
+        </div>
+        <div class="item">
+          <img src="https://i.ytimg.com/vi/dEbW1YgafP8/hq720.jpg" alt="Colores 2025">
+          <p>Colores 2025</p>
+        </div>
+        <div class="item">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/gettyimages-1309810381.jpg?resize=980:*" alt="Estilo Retro">
+          <p>Estilo Retro</p>
+        </div>
+        <div class="item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb1ldT3yMfQ1lScXmHSeFWOcPGrTnwDBTSYeVwNpmtbTekzh3x2Vzf7lbHiYqyM98Agc0&usqp=CAU" alt="Tonos Patel">
+          <p>Tonos Pastel</p>
+        </div>
+        <div class="item">
+          <img src="https://bucket.somosohlala.com.ar/s3fs-public/styles/internal_990/public/2024-11/ohlala_23.jpg.webp?itok=DPafv3tn" alt="Transparencia">
+          <p>Transparencia</p>
+        </div>
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <section id="sostenible" class="section-alt">
+      <h2>Moda Sostenible</h2>
+      <p class="lead">Explora marcas éticas y consejos para un armario más responsable con el medio ambiente.</p>
+      <div class="galeria">
+        <div class="item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqqV4HNpaK6XpXroxaKmn3vxDsKEXDk0KNKXDheM_On_mY-NwXyHVZjCcvxrt9KyJ9zws&usqp=CAU" alt="Moda Eco">
+          <p>Moda Eco</p>
+        </div>
+        <div class="item">
+          <img src="https://cloudfront-us-east-1.images.arcpublishing.com/infobae/ZKSPQ4PD7BHBDHKXCGAXSF66NQ.jpg" alt="Reciclaje Textil">
+          <p>Reciclaje Textil</p>
+        </div>
+        <div class="item">
+          <img src="https://i0.wp.com/elgeneracionalpost.com/wp-content/uploads/2024/03/IMG_9621.jpg?fit=1170%2C1422&ssl=1" alt="Marcas Sostenibles">
+          <p>Marcas Sostenibles</p>
+        </div>
+        <div class="item">
+          <img src="https://danimateluna.cl/wp-content/uploads/2022/04/Prendas-Atemporales-1.jpg" alt="Ropa Atemporal">
+          <p>Ropa Atemporal</p>
+        </div>
+        <div class="item">
+          <img src="https://www.okchicas.com/wp-content/uploads/2021/01/Esta-disexadora-hace-vestidos-que-pueden-usarse-de-3-maneras-730x381.jpg" alt="Prendas Multifuncionales">
+          <p>Prendas Multifuncionales</p>
+        </div>
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <section id="estilo">
+      <h2>Estilo Personal</h2>
+      <p class="lead">Guías para encontrar tu estilo ideal, cómo combinar tus prendas y vestir para cada ocasión.</p>
+      <div class="galeria">
+        <div class="item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_6Mfa3OENPetNBbCnnzSsoO0Qjc3l3W008A&s" alt="Estilo Romántico">
+          <p>Estilo Romántico</p>
+        </div>
+        <div class="item">
+          <img src="https://i.ytimg.com/vi/TgDNeF_-b3c/maxresdefault.jpg" alt="Estilo Minimalista">
+          <p>Estilo Minimalista</p>
+        </div>
+        <div class="item">
+          <img src="https://carolinadeoliveira.com.br/wp-content/uploads/2024/02/estilo-casual-feminino.webp" alt="Estilo Casual">
+          <p>Estilo Casual</p>
+        </div>
+                <div class="item">
+          <img src="https://amritaharbajan.com/wp-content/uploads/2023/11/Casual-Chic-Style.png" alt="Casual Chic">
+          <p>Casual Chic</p>
+        </div>
+                <div class="item">
+          <img src="https://www.chio-lecca.edu.pe/cdn/shop/articles/chio-lecca-blog-estilo-boho.jpg?v=1701712637" alt="Boho">
+          <p>Boho</p>
+        </div>
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <section id="street" class="section-alt">
+      <h2>Street Style</h2>
+      <p class="lead">Moda urbana e inspiración directa desde las calles de las ciudades más icónicas del mundo.</p>
+      <div class="galeria">
+        <div class="item">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/gettyimages-1473467220-641b174c5be5d.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Tokio Street">
+          <p>Tokio Street</p>
+        </div>
+        <div class="item">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/tendencias-paris-street-style-semana-moda-1583079208.jpg" alt="París Style">
+          <p>París Style</p>
+        </div>
+        <div class="item">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/nyfw-semana-moda-nueva-york-mejores-looks-street-style-33-1631523404.jpg" alt="NYC Looks">
+          <p>NYC Looks</p>
+        </div>
+        <div class="item">
+          <img src="https://img.freepik.com/fotos-premium/mujer-hipster-estilo-joven-fresco-urbano-ropa-juvenil-casual-moda-gafas-moradas-moda-posa-ciudad-modelo-moda-chica-glamorosa-sienta-palets-madera-calle-estilo-primaveral_338491-9747.jpg" alt="Casual urbano">
+          <p>Casual Urbano</p>
+        </div>
+        <div class="item">
+          <img src="https://blog.esprit.com.co/wp-content/uploads/destacadoFeel-1-scaled-1200x900.jpg" alt="denim vibes">
+          <p>Denim vibes</p>
+        </div>
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <section id="diy">
+      <h2>DIY - Hazlo tú mismo</h2>
+      <p class="lead">Tutoriales fáciles para personalizar tu ropa y darle una nueva vida a tus prendas favoritas.</p>
+      <div class="galeria">
+        <div class="item">
+          <img src="https://i.pinimg.com/474x/bb/88/72/bb88724605482c88edbd5403f91fff20.jpg" alt="Custom Jeans">
+          <p>Jeans Personalizados</p>
+        </div>
+        <div class="item">
+          <img src="https://www.crochetisimo.com/wp-content/uploads/2023/09/parches-en-crochet-patron-gratis2-838x1024.webp" alt="Parche Creativo">
+          <p>Parche Creativo</p>
+        </div>
+        <div class="item">
+          <img src="https://i.pinimg.com/236x/41/bc/7e/41bc7eeb38fcdbeb10689b0b2ea4bc92.jpg" alt="Camiseta Pintada">
+          <p>Camiseta Pintada</p>
+        </div>
+                <div class="item">
+          <img src="https://bucket.somosohlala.com.ar/s3fs-public/styles/img_internal/public/2025-01/tendencias_en_joyas.jpg.webp?itok=-rnOVJX_" alt="Accesorios">
+          <p>Accesorios</p>
+        </div>
+                <div class="item">
+          <img src="https://m.media-amazon.com/images/I/61DWhOWc6VL._UF894,1000_QL80_.jpg" alt="zapatos">
+          <p>zapatos</p>
+        </div>
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <section id="lookbook" class="section-alt">
+      <h2>Lookbook</h2>
+      <p class="lead">Mira nuestros outfits destacados y encuentra inspiración para tus propios looks.</p>
+      <div class="galeria">
+        <div class="item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtfVKrfxKDolCSqEGmKoPc5tnwKvsLGMSQHQ&s" alt="Look Casual">
+          <p>Look Casual</p>
+        </div>
+        <div class="item">
+          <img src="https://www.datocms-assets.com/109096/1704476322-que-es-el-estilo-chic.jpeg?auto=format&fit=max&w=1200" alt="Look Chic">
+          <p>Look Chic</p>
+        </div>
+        <div class="item">
+          <img src="https://i.pinimg.com/564x/dc/9d/0a/dc9d0a3fa6cd25a5729c50fdee69d2ad.jpg" alt="Look Fiesta">
+          <p>Look Fiesta</p>
+        </div>
+        <div class="item">
+          <img src="https://cloudfront-us-east-1.images.arcpublishing.com/semana/VSKMT7XBVVBYVNFRIPDNDYZUX4.jpg" alt="Look de Temporada">
+          <p>Look de Temporada</p>
+        </div>
+        <div class="item">
+          <img src="https://www.revistaestilo.net/binrepository/1800x1200/0c0/0d0/none/179468266/RGSL/notas-2024-11-07t083200-847_8985080_20241107083237.png" alt="Look por estilo">
+          <p>Look por estilo</p>
+        </div>
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <!-- Texto dinámico -->
+    <section id="dinamico">
+      <h2 style="text-align:center;">Inspiración de Moda</h2>
+      <p id="frase" style="text-align:center; font-weight:700; font-size:18px; color:var(--muted);"></p>
+    </section>
+
+    <!-- Mensaje a clientes -->
+    <section id="mensaje-clientes" class="section-alt" style="text-align:center;">
+      <h2>¡Tu espacio de inspiración!</h2>
+      <p class="lead" style="max-width:700px; margin:auto;">
+        Sabemos que cada prenda que eliges cuenta una historia única. Aquí no solo encuentras moda, encuentras estilo, ideas, actitud y conciencia. Ya sea que busques una pieza clave para tu look o quieras crear algo tú misma, estás en el lugar correcto.
+      </p>
+      <p style="font-size: 20px; margin-top: 18px; font-weight: bold; color: var(--text);">
+        💫 Gracias por ser parte de esta comunidad creativa. ¡Sigue explorando y haz de cada outfit una obra de arte!
+      </p>
+    </section>
+
+    <!-- Tabla interactiva (conservada) -->
+    <section>
+      <h3 style="text-align:center; margin-bottom: 16px;">Nuestros Diseños Destacados</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Diseño</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="designCell">
+              <img id="designImage" src="https://i.pinimg.com/236x/11/31/70/113170f0ec80c12b43aa979f003a8248.jpg" alt="Vestido Chic" style="width:110px; margin:auto; border-radius:10px;">
+              <p id="designName" style="margin-top:8px; font-weight:600;">Vestido Chic</p>
+            </td>
+            <td>
+              <select id="categorySelect" onchange="updateDesign()">
+                <option value="vestido">Vestidos</option>
+                <option value="chaqueta">Chaquetas</option>
+                <option value="jeans">Jeans</option>
+                <option value="accesorios">Accesorios</option>
+              </select>
+            </td>
+            <td>
+              <select id="priceSelect" onchange="updateDesign()">
+                <option value="79.99">$79.99</option>
+                <option value="120.00">$120.00</option>
+                <option value="49.99">$49.99</option>
+                <option value="109.99">$109.99</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="videos" class="section-alt" style="text-align:center;">
+  <h2>Explora el Mundo de la Moda</h2>
+  <p class="lead">¿Te apasiona la moda? Aquí tienes videos para conocer las últimas tendencias, consejos de estilo y más.</p>
+
+  <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:10px;">
+
+    <!-- Video TikTok 1 -->
+    <div style="width:320px;">
+      <iframe 
+        width="100%" 
+        height="400" 
+        src="https://www.tiktok.com/embed/v2/7372924319862754565" 
+        title="Asesora de Imagen" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+      </iframe>
+      <p style="margin-top:10px; font-weight:600;">Consejos de Imagen</p>
+    </div>
+
+    <!-- Video TikTok 2 -->
+    <div style="width:320px;">
+      <iframe 
+        width="100%" 
+        height="400" 
+        src="https://www.tiktok.com/embed/v2/7351603638566964486" 
+        title="Fashion for Beginners" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+      </iframe>
+      <p style="margin-top:10px; font-weight:600;">Moda para Principiantes</p>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Pasarelas -->
+    <section id="pasarelas" style="text-align:center;">
+      <h2>Pasarelas de Moda</h2>
+      <p class="lead">Descubre la elegancia y creatividad de las pasarelas más famosas del mundo.</p>
+      <div class="galeria" style="margin-top:20px;">
+        <div class="item">
+          <a href="https://www.elle.com/es/paris-fashion-week/" target="_blank">
+            <img src="https://www.parisselectbook.com/wp-content/uploads/2024/09/balmain-paris-fashion-week-4.jpg" alt="Pasarela París">
+          </a>
+          <p>Pasarela París</p>
+        </div>
+        <div class="item">
+          <a href="https://www.harpersbazaar.com/es/milan-fashion-week/" target="_blank">
+            <img src="https://e00-telva.uecdn.es/assets/multimedia/imagenes/2023/09/21/16952854867237.jpg" alt="Pasarela Milán">
+          </a>
+          <p>Pasarela Milán</p>
+        </div>
+        <div class="item">
+          <a href="https://www.youtube.com/watch?v=wS4Y4WFUBkg" target="_blank">
+            <img src="https://www.abc.com.py/resizer/v2/BJ4J7Q4JY5E7PJ7HHSAGCPYR4E.jpg?auth=40510305e9df8144c7e2889744dbc227c4d77f5a95ecdcabb86418ef24b749c5&width=770&smart=true" alt="Pasarela Nueva York">
+          </a>
+          <p>Pasarela Nueva York</p>
+           
+        </div>
+        <div class="item">
+          <a href="https://www.telva.com/pasarelas/paris-fashion-week/2019/02/25/5c7434a102136e65648b45ed.html" target="_blank">
+            <img src="https://e00-telva.uecdn.es/assets/multimedia/imagenes/2019/02/25/15511201410632.jpg" alt="Pasarela Francia">
+          </a>
+          <p>Francia</p>
+          
+        </div>
+        <div class="item">
+          <a href="https://www.italia.it/es/lombardia/milan/que-hacer/milan-fashion-week-y-los-lugares-mas-bonitos-de-los-desfiles" target="_blank">
+            <img src="https://imagenes.elpais.com/resizer/v2/SJDRHKE6LFD27L3WJQRCTEDGQQ.jpg?auth=fb67ad7f23317d5bfc7b0f8f98a16267cc2e05fec98cad0301bfd8523ae8f071&width=414" alt="Pasarela Italia">
+          </a>
+           <p>Italia</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diseño de D M / video -->
+<section id="misuniverso" class="section-alt" style="text-align:center;">
+  <h2>Diseño De D M</h2>
+  <p class="lead">Mira los impresionantes diseños de Moda D M.</p>
+  <div style="max-width: 760px; margin: 24px auto;">
+    <iframe 
+      width="100%" 
+      height="500" 
+      src="https://www.tiktok.com/embed/v2/7366093612330781968" 
+      title="Diseños de Moda" 
+      frameborder="0" 
+      allow="autoplay; encrypted-media" 
+      allowfullscreen 
+      style="border-radius: 12px;">
+    </iframe>
+
+    <p style="margin-top: 12px; font-weight: 600; color: var(--text);">
+      Explora mis diseños y estilo propio
+    </p>
+  </div>
+</section>
+
+
+
+    <!-- Enlaces -->
+    <section id="enlaces">
+      <h2>Enlaces de Moda</h2>
+      <p class="lead">Explora los mejores sitios web, blogs y recursos sobre las últimas tendencias.</p>
+      <ul>
+        <li><a href="https://www.vogue.com" target="_blank">Vogue</a></li>
+        <li><a href="https://www.elle.com" target="_blank">Elle</a></li>
+        <li><a href="https://ladypipa.com/" target="_blank">Lady Pipa</a></li>
+        <li><a href="https://ladypipa.com/collections/hamela" target="_blank">Colección Hamela</a></li>
+        <li><a href="https://www.cosmopolitan.com/style-beauty/fashion" target="_blank">Cosmopolitan - Moda</a></li>
+      </ul>
+
+      <!-- Enlace local (tal como lo tenías) -->
+      <p style="margin-top: 10px;">
+        <a href="file:///C:/Users/Usuario/Desktop/Producciones%20Digitales/REVISTA.pdf" target="_blank">Revista-Moda (archivo local)</a>
+      </p>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="section-alt">
+      <h2>Ubicación frente a Despensa Familiar en Juticalpa, Olancho</h2>
+      <p class="lead">Haz clic en el siguiente enlace para ver la ubicación en Google Maps:</p>
+      <p><a href="https://www.google.com/maps?q=13.9659,-85.9751&hl=es" target="_blank" style="text-decoration:underline;">Ver en Google Maps</a></p>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" style="text-align:center;">
+      <h2>Contacto</h2>
+      <p>¿Quieres colaborar o hacer una pregunta? ¡Contáctanos en nuestras redes o deja un mensaje!</p>
+      <div style="display:flex; justify-content:center; gap:16px; margin-top:12px;">
+        <a href="https://www.instagram.com/tuusuario" target="_blank" title="Instagram">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:40px; height:40px;">
+        </a>
+        <a href="https://wa.me/504XXXXXXXX" target="_blank" title="WhatsApp">
+          <img src="https://img.freepik.com/vector-premium/icono-whatsapp-vectorial-gratis_634294-1658.jpg?semt=ais_hybrid&w=740" alt="WhatsApp" style="width:40px; height:40px;">
+        </a>
+        
+      </div>
+      <a href="#top" class="volver-arriba">↑ Volver arriba</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Moda y Estilo - Todos los derechos reservados</p>
+    </footer>
+  </div>
+
+  <!-- BOTÓN VOLVER ARRIBA -->
+  <button onclick="scrollToTop()" id="btnVolverArriba">Volver Arriba</button>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Búsqueda en Google
+    function searchGoogle(){
+      const query = document.getElementById('search-input').value.trim();
+      if(query !== ""){
+        const googleSearchURL = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        window.open(googleSearchURL, "_blank");
+      } else {
+        alert("Por favor, ingresa un término para buscar.");
+      }
+    }
+    document.getElementById('search-input').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault(); searchGoogle();
+      }
+    });
+
+    // Dropdown de páginas
+    const dropdown = document.getElementById('dropdownPaginas');
+    const btn = dropdown.querySelector('.dropbtn');
+    btn.addEventListener('click', (e)=>{
+      dropdown.classList.toggle('open');
+      btn.setAttribute('aria-expanded', dropdown.classList.contains('open'));
+    });
+    document.addEventListener('click', (e)=>{
+      if(!dropdown.contains(e.target)){ dropdown.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+    });
+
+    // Volver arriba
+    function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    window.addEventListener('scroll', ()=>{
+      const b = document.getElementById('btnVolverArriba');
+      if(document.documentElement.scrollTop > 100){ b.style.display = 'block'; } else { b.style.display = 'none'; }
+    });
+
+    // Frases dinámicas
+    const frases = [
+      "La moda es la forma de decir quién eres sin hablar.",
+      "Viste no para impresionar, sino para expresarte.",
+      "Cada día es una pasarela, ¡haz que cuente!",
+      "La sostenibilidad también está de moda.",
+      "Tu estilo habla antes que tus palabras.",
+      "Lo que llevas puesto cuenta una historia... ¡la tuya!"
+    ];
+    let indice = 0;
+    const elementoFrase = document.getElementById("frase");
+    function cambiarFrase(){
+      elementoFrase.textContent = frases[indice];
+      indice = (indice + 1) % frases.length;
+    }
+    cambiarFrase();
+    setInterval(cambiarFrase, 3000);
+
+    // Tabla dinámica
+    const designData = {
+      vestido: { '79.99': { name: 'Vestido Chic', image: 'https://i.pinimg.com/236x/11/31/70/113170f0ec80c12b43aa979f003a8248.jpg' } },
+      chaqueta:{ '120.00': { name: 'Chaqueta Estilo', image: 'https://images.asos-media.com/products/chaqueta-de-aviador-marron-de-piel-sintetica-de-only/206519122-1-brown/?$n_480w$&wid=476&fit=constrain' } },
+      jeans:   { '49.99': { name: 'Jeans Casual', image: 'https://m.media-amazon.com/images/I/71F6iGA-GZL._AC_SL1500_.jpg' } },
+      accesorios:{ '109.99': { name: 'Accesorios', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVlZm6OwDvXZeWG4fd_VrN8pJn64teeSmowA&s' } }
+    };
+    function updateDesign(){
+      const category = document.getElementById('categorySelect').value;
+      const price = document.getElementById('priceSelect').value;
+      const img = document.getElementById('designImage');
+      const name = document.getElementById('designName');
+      if(designData[category] && designData[category][price]){
+        const item = designData[category][price];
+        img.src = item.image; name.textContent = item.name;
+      } else {
+        img.src = ''; name.textContent = 'No disponible';
+      }
+    }
+  </script>
+
+
+
+
+
+
+
+<div style="text-align:center; margin-top:20px;">
+  <a href="formulario.html" target="_blank"
+     style="background-color: #f2e6d9; 
+            color: #4a2e2e; 
+            padding: 12px 24px; 
+            font-size: 16px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            text-decoration: none; 
+            display: inline-block; 
+            transition: background-color 0.3s ease;">
+    Abrir Formulario
+  </a>
+</div>
+
+
+
+
+
+<!-- =========================
+     COOKIE CONSENT BANNER (siempre visible al entrar)
+     ========================= -->
+<style>
+  :root{
+    --cc-bg:#111827; --cc-text:#F9FAFB; --cc-accent:#10B981; --cc-muted:#6B7280; --cc-danger:#EF4444;
+  }
+  #cc-banner, #cc-modal{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;}
+  #cc-banner{
+    position:fixed; inset:auto 0 0 0; background:var(--cc-bg); color:var(--cc-text); z-index:99999;
+    padding:16px; box-shadow:0 -10px 30px rgba(0,0,0,.25); display:none;
+  }
+  #cc-banner .cc-wrap{max-width:1100px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  #cc-banner p{margin:0;flex:1;line-height:1.4}
+  #cc-banner .cc-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .cc-btn{padding:10px 14px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:600}
+  .cc-accept{background:var(--cc-accent);color:#053; border-color:transparent}
+  .cc-reject{background:transparent;color:var(--cc-text);border-color:#374151}
+  .cc-settings{background:#1F2937;color:var(--cc-text);border-color:#374151}
+
+  /* Modal */
+  #cc-modal{
+    position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; z-index:100000;
+    align-items:center; justify-content:center; padding:24px;
+  }
+  #cc-modal .cc-card{
+    width:min(680px,100%); background:#111827; color:#F9FAFB; border-radius:14px; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,.45)
+  }
+  .cc-card h3{margin:0 0 8px 0}
+  .cc-card p{color:var(--cc-muted); margin:0 0 14px 0}
+  .cc-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #1f2937}
+  .cc-switch{position:relative; width:46px; height:26px}
+  .cc-switch input{opacity:0; width:0; height:0}
+  .cc-slider{position:absolute; cursor:pointer; inset:0; background:#374151; border-radius:999px; transition:.2s}
+  .cc-slider:before{content:""; position:absolute; height:20px; width:20px; left:3px; top:3px; background:white; border-radius:999px; transition:.2s}
+  .cc-switch input:checked + .cc-slider{background:var(--cc-accent)}
+  .cc-switch input:checked + .cc-slider:before{transform:translateX(20px)}
+  .cc-fixed{opacity:.6; pointer-events:none}
+  .cc-footer{display:flex; gap:8px; justify-content:flex-end; margin-top:12px}
+  .cc-danger{color:#fff; background:var(--cc-danger); border-color:transparent}
+</style>
+
+<div id="cc-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <div class="cc-wrap">
+    <p><strong>Usamos cookies</strong> para mejorar tu experiencia, analizar el tráfico y personalizar contenido. 
+    Puedes aceptar todas, rechazar las no esenciales o configurar tus preferencias.</p>
+    <div class="cc-actions">
+      <button class="cc-btn cc-reject" id="cc-reject">Rechazar no esenciales</button>
+      <button class="cc-btn cc-settings" id="cc-open-settings">Configurar</button>
+      <button class="cc-btn cc-accept" id="cc-accept">Aceptar todas</button>
+    </div>
+  </div>
+</div>
+
+<div id="cc-modal" aria-modal="true" role="dialog" aria-label="Preferencias de cookies">
+  <div class="cc-card">
+    <h3>Preferencias de cookies</h3>
+    <p>Selecciona qué categorías permites. Las <b>necesarias</b> son imprescindibles para el funcionamiento del sitio.</p>
+
+    <div class="cc-row">
+      <div>
+        <strong>Necesarias</strong><br><small class="cc-fixed">Siempre activas. Requeridas para funciones básicas.</small>
+      </div>
+      <label class="cc-switch">
+        <input type="checkbox" checked disabled>
+        <span class="cc-slider cc-fixed"></span>
+      </label>
+    </div>
+
+    <div class="cc-row">
+      <div>
+        <strong>Analíticas</strong><br><small>Nos ayudan a entender el uso del sitio (ej. Google Analytics).</small>
+      </div>
+      <label class="cc-switch">
+        <input type="checkbox" id="cc-analytics">
+        <span class="cc-slider"></span>
+      </label>
+    </div>
+
+    <div class="cc-row">
+      <div>
+        <strong>Marketing</strong><br><small>Personalizan anuncios y miden su rendimiento.</small>
+      </div>
+      <label class="cc-switch">
+        <input type="checkbox" id="cc-marketing">
+        <span class="cc-slider"></span>
+      </label>
+    </div>
+
+    <div class="cc-footer">
+      <button class="cc-btn cc-reject" id="cc-save-reject">Guardar (solo necesarias)</button>
+      <button class="cc-btn cc-accept" id="cc-save">Guardar preferencias</button>
+      <button class="cc-btn cc-danger" id="cc-close">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== Utilidades ====== */
+const CC_KEY = "cookie-consent-v1";
+
+// ⚡ Siempre borrar consentimiento al cargar (para que siempre salga el banner)
+localStorage.removeItem(CC_KEY);
+
+function getConsent(){
+  try{ return JSON.parse(localStorage.getItem(CC_KEY)) || null; }catch(e){ return null; }
+}
+function setConsent(obj){
+  localStorage.setItem(CC_KEY, JSON.stringify({...obj, ts: Date.now()}));
+}
+function hasConsent(){ return !!getConsent(); }
+
+function showBanner(){ document.getElementById('cc-banner').style.display = 'block'; }
+function hideBanner(){ document.getElementById('cc-banner').style.display = 'none'; }
+function openModal(){ document.getElementById('cc-modal').style.display = 'flex'; }
+function closeModal(){ document.getElementById('cc-modal').style.display = 'none'; }
+
+function loadConsentedScripts(consent){
+  const allowed = new Set(['necessary']);
+  if(consent.analytics) allowed.add('analytics');
+  if(consent.marketing) allowed.add('marketing');
+
+  document.querySelectorAll('script[type="text/plain"][data-category]').forEach(s=>{
+    const cat = s.getAttribute('data-category');
+    if(allowed.has(cat)){
+      const ns = document.createElement('script');
+      ns.type = s.getAttribute('data-real-type') || 'text/javascript';
+      if(s.src){ ns.src = s.src; }
+      ns.text = s.text || '';
+      if(s.hasAttribute('async')) ns.setAttribute('async','');
+      if(s.hasAttribute('defer')) ns.setAttribute('defer','');
+      s.parentNode.replaceChild(ns, s);
+    }
+  });
+}
+
+/* ====== Inicio ====== */
+document.addEventListener('DOMContentLoaded', () => {
+  const banner = document.getElementById('cc-banner');
+  const modal  = document.getElementById('cc-modal');
+  const chkAnalytics = document.getElementById('cc-analytics');
+  const chkMarketing = document.getElementById('cc-marketing');
+
+  // 🚀 SIEMPRE mostrar banner al cargar
+  showBanner();
+
+  // Botones banner
+  document.getElementById('cc-accept').addEventListener('click', () => {
+    const consent = { necessary:true, analytics:true, marketing:true };
+    setConsent(consent);
+    hideBanner(); closeModal();
+    loadConsentedScripts(consent);
+  });
+
+  document.getElementById('cc-reject').addEventListener('click', () => {
+    const consent = { necessary:true, analytics:false, marketing:false };
+    setConsent(consent);
+    hideBanner(); closeModal();
+  });
+
+  document.getElementById('cc-open-settings').addEventListener('click', () => {
+    const c = getConsent() || {analytics:false, marketing:false};
+    chkAnalytics.checked = !!c.analytics;
+    chkMarketing.checked = !!c.marketing;
+    openModal();
+  });
+
+  // Botones modal
+  document.getElementById('cc-close').addEventListener('click', closeModal);
+  document.getElementById('cc-save').addEventListener('click', () => {
+    const consent = { necessary:true, analytics:chkAnalytics.checked, marketing:chkMarketing.checked };
+    setConsent(consent);
+    hideBanner(); closeModal();
+    loadConsentedScripts(consent);
+  });
+  document.getElementById('cc-save-reject').addEventListener('click', () => {
+    const consent = { necessary:true, analytics:false, marketing:false };
+    setConsent(consent);
+    hideBanner(); closeModal();
+  });
+});
+</script>
+
+</body>
+</html>
+

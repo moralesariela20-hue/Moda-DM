@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estadísticas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Moda D M</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#">Explorar ▼</a>
+          <ul class="submenu">
+            <li><a href="estadisticas.html">📊 Estadísticas</a></li>
+            <li><a href="valoraciones.html">⭐ Valoraciones</a></li>
+            <li><a href="encuestas.html">📋 Encuestas</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="videos.html">🎥 Videos</a></li>
+          </ul>
+        </li>
+       
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <section class="intro">
+    <h2>📊 Estadísticas del Mes de Moda D M</h2>
+    <p>Aquí puedes ver un resumen visual de ventas y popularidad.</p>
+
+    <!-- Gráfica de barras -->
+    <div style="width:70%;margin:auto;">
+      <canvas id="ventasChart"></canvas>
+    </div>
+
+    <!-- Gráfica circular -->
+    <div style="width:50%;margin:auto;margin-top:40px;">
+      <canvas id="categoriasChart"></canvas>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Moda D M - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- SCRIPTS DE CHART -->
+  <script>
+    // Gráfica de ventas mensuales
+    const ctx1 = document.getElementById('ventasChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['Enero','Febrero','Marzo','Abril','Mayo','Junio'],
+        datasets: [{
+          label: 'Ventas ($)',
+          data: [1200, 1900, 3000, 2500, 2200, 3100],
+          backgroundColor: [
+            '#6FA8DC', // azul pastel
+            '#93C47D', // verde menta
+            '#F6B26B', // naranja suave
+            '#9C86E2', // lavanda
+            '#76D7C4', // turquesa
+            '#FFF176'  // amarillo claro
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true }
+        }
+      }
+    });
+
+    // Gráfica circular de categorías más vendidas
+    const ctx2 = document.getElementById('categoriasChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Zapatos', 'Bolsos', 'Ropa', 'Accesorios'],
+        datasets: [{
+          label: 'Categorías',
+          data: [35, 25, 30, 10],
+          backgroundColor: [
+            '#FFB6C1', // rosa pastel
+            '#87CEFA', // azul cielo
+            '#FFFACD', // amarillo pastel
+            '#98FB98'  // verde menta
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+

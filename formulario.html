@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario de Contacto</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f2e6d9; /* Fondo café clarito */
+      margin: 0;
+      padding: 0;
+    }
+    .contenedor-formulario {
+      background-color: #fff; /* Fondo blanco para destacar el form */
+      padding: 30px;
+      margin: 50px auto;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #4a2e2e; /* Café oscuro para el título */
+      text-align: center;
+    }
+    label {
+      color: #4a2e2e;
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #f2e6d9; /* Botones café clarito */
+      color: #4a2e2e; 
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: background-color 0.3s ease;
+      margin-bottom: 10px;
+    }
+    button:hover {
+      background-color: #e6ccb3; /* Un poco más oscuro al pasar el mouse */
+    }
+    .boton-eliminar {
+      background-color: #f2e6d9;
+      color: #4a2e2e;
+    }
+    .boton-eliminar:hover {
+      background-color: #e6ccb3;
+    }
+    .boton-volver {
+      background-color: #f2e6d9;
+      color: #4a2e2e;
+      width: auto;
+      padding: 10px 30px;
+      display: inline-block;
+      margin-top: 20px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .boton-volver:hover {
+      background-color: #e6ccb3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Formulario de Contacto</h2>
+
+  <div class="contenedor-formulario">
+    <form id="contactoForm" onsubmit="enviarWhatsApp(event)">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required />
+
+      <label for="telefono">Número de teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required />
+
+      <label for="marca">Marca:</label>
+      <select id="marca" name="marca" required>
+        <option value="Zara">Zara</option>
+        <option value="H&M">H&M</option>
+        <option value="EcoWear">EcoWear</option>
+        <option value="Shein">Shein</option>
+      </select>
+
+      <label for="precio">Precio:</label>
+      <select id="precio" name="precio" required>
+        <option value="Menos de $50">Menos de $50</option>
+        <option value="$50 - $100">$50 - $100</option>
+        <option value="$100 - $200">$100 - $200</option>
+        <option value="Más de $200">Más de $200</option>
+      </select>
+
+      <label for="diseñador">Diseñador:</label>
+      <select id="diseñador" name="diseñador" required>
+        <option value="Carolina Herrera">Carolina Herrera</option>
+        <option value="Balmain">Balmain</option>
+        <option value="Stella McCartney">Stella McCartney</option>
+        <option value="Gucci">Gucci</option>
+      </select>
+
+      <label for="estilo">Estilo:</label>
+      <select id="estilo" name="estilo" required>
+        <option value="Casual">Casual</option>
+        <option value="Elegante">Elegante</option>
+        <option value="Deportivo">Deportivo</option>
+        <option value="Formal">Formal</option>
+      </select>
+
+      <button type="submit">Enviar por WhatsApp</button>
+      <button type="button" class="boton-eliminar" onclick="eliminarDatos()">Eliminar Datos</button>
+    </form>
+
+    <!-- Botón para volver a la página principal -->
+    <button type="button" class="boton-volver" onclick="window.location.href='index.html'">
+      Volver a página principal
+    </button>
+  </div>
+
+  <script>
+    function enviarWhatsApp(event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById('nombre').value;
+      const telefono = document.getElementById('telefono').value;
+      const marca = document.getElementById('marca').value;
+      const precio = document.getElementById('precio').value;
+      const diseñador = document.getElementById('diseñador').value;
+      const estilo = document.getElementById('estilo').value;
+
+      // ⚠️ Cambia este número por el TUYO de WhatsApp, con código de país
+      const numeroTelefono = "50499600549";  
+
+      const mensaje = `*Formulario de Contacto*%0A
+Nombre: ${nombre}%0A
+Teléfono: ${telefono}%0A
+Marca: ${marca}%0A
+Precio: ${precio}%0A
+Diseñador: ${diseñador}%0A
+Estilo: ${estilo}`;
+
+      const urlWhatsApp = `https://wa.me/${numeroTelefono}?text=${mensaje}`;
+
+      window.open(urlWhatsApp, '_blank');
+
+      limpiarFormulario();
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('contactoForm').reset();
+    }
+
+    function eliminarDatos() {
+      alert("Los datos han sido eliminados del formulario.");
+      limpiarFormulario();
+    }
+  </script>
+
+</body>
+</html>
